@@ -1,0 +1,56 @@
+# Music-Video-Grabarr — Unraid / docker compose example.
+#
+# 1. Edit GHCR_OWNER below to your GitHub username (or org) after the first CI push.
+#    Pull once to confirm:  docker pull ghcr.io/<owner>/music-video-grabarr:latest
+# 2. Volumes assume Unraid shares; adjust host paths to your system.
+# 3. PUID/PGID 99/100 is the typical Unraid 'nobody:users' + Plex combo;
+#    leave the chown-target env vars alone unless you know better.
+#
+# Run manually:
+#   docker compose run --rm vevo --music-dir /music --output-dir /videos
+#   docker compose run --rm tours --music-dir /music --output-dir /videos
+#
+# Scheduled (e.g. via Unraid User Scripts or cron):
+#   docker compose run --rm vevo --music-dir /music --output-dir /videos --inline ... 
+
+name: music-video-grabarr
+
+services:
+  vevo:
+    image: ghcr.io/GHCR_OWNER/music-video-grabarr:latest
+    container_name: music-video-grabarr-vevo
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=${TZ:-America/New_York}
+    volumes:
+      # Your Lidarr/Plex music library (read-only is fine for global mode; rw for --inline)
+      - /mnt/user/music:/music
+      # Plex "Global Music Videos" library folder
+      - /mnt/user/Plex/Music Videos:/videos
+      # Persistent yt-dlp archive + channel-cache + cookies
+      - /mnt/user/appdata/music-video-grabarr:/config
+    command: >
+      vevo
+      --music-dir /music
+      --output-dir /videos
+      --cookies-file /config/cookies.txt
+      --min-sleep 4 --max-sleep 9
+
+  tours:
+    image: ghcr.io/GHCR_OWNER/music-video-grabarr:latest
+    container_name: music-video-grabarr-tours
+    environment:
+      - PUID=99
+      - PGID=100
+      - TZ=${TZ:-America/New_York}
+    volumes:
+      - /mnt/user/music:/music
+      - /mnt/user/Plex/Music Videos:/videos
+      - /mnt/user/appdata/music-video-grabarr:/config
+    command: >
+      tours
+      --music-dir /music
+      --output-dir /videos
+      --cookies-file /config/cookies.txt
+      --min-sleep 4 --max-sleep 9

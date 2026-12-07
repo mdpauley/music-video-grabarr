@@ -1,0 +1,10 @@
+# Keep the build context small
+.git
+.github
+node_modules
+*.md
+!README.md
+.env
+__pycache__
+.DS_Store
+.vevo_cache
