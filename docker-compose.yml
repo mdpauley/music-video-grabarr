@@ -17,7 +17,7 @@ name: music-video-grabarr
 
 services:
   vevo:
-    image: ghcr.io/GHCR_OWNER/music-video-grabarr:latest
+    image: ghcr.io/mdpauley/music-video-grabarr:latest
     container_name: music-video-grabarr-vevo
     environment:
       - PUID=99
@@ -38,7 +38,7 @@ services:
       --min-sleep 4 --max-sleep 9
 
   tours:
-    image: ghcr.io/GHCR_OWNER/music-video-grabarr:latest
+    image: ghcr.io/mdpauley/music-video-grabarr:latest
     container_name: music-video-grabarr-tours
     environment:
       - PUID=99
